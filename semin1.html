@@ -1,0 +1,72 @@
+import React, { useState } from "react";
+
+function ProductListing() {
+  // Predefined product list
+  const products = [
+    { name: "Notebook", price: 5.99, category: "Stationery" },
+    { name: "Backpack", price: 35.0, category: "Bags" },
+    { name: "Pen Set", price: 12.5, category: "Stationery" },
+    { name: "Laptop", price: 1200.0, category: "Electronics" },
+    { name: "Mouse", price: 25.0, category: "Electronics" },
+    { name: "Tote Bag", price: 28.0, category: "Bags" },
+    { name: "Stapler", price: 8.75, category: "Stationery" },
+  ];
+
+  // State for selected category
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  // Extract unique categories
+  const categories = ["All", ...new Set(products.map((p) => p.category))];
+
+  // Filter products by category
+  const filteredProducts =
+    selectedCategory === "All"
+      ? products
+      : products.filter((p) => p.category === selectedCategory);
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial" }}>
+      <h1>🛍️ Product Listing</h1>
+
+      {/* Category Dropdown */}
+      <div style={{ marginBottom: "20px" }}>
+        <label htmlFor="category" style={{ marginRight: "10px" }}>
+          Filter by Category:
+        </label>
+        <select
+          id="category"
+          value={selectedCategory}
+          onChange={(e) => setSelectedCategory(e.target.value)}
+          style={{ padding: "8px", borderRadius: "5px" }}
+        >
+          {categories.map((category) => (
+            <option key={category} value={category}>
+              {category}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* Product List */}
+      <div>
+        {filteredProducts.map((product) => (
+          <div
+            key={product.name}
+            style={{
+              border: "1px solid #ccc",
+              borderRadius: "8px",
+              padding: "10px",
+              marginBottom: "10px",
+            }}
+          >
+            <h3>{product.name}</h3>
+            <p>💲 Price: ${product.price.toFixed(2)}</p>
+            <p>📦 Category: {product.category}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default ProductListing;
